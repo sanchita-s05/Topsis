@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TOPSIS Web App</title>
+    <style>
+        .footer-name {
+    position: fixed;
+    bottom: 10px;
+    right: 15px;
+    font-size: 14px;
+    color: #555;
+    font-weight: bold;
+}
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+        .container {
+            width: 450px;
+            margin: 60px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 12px;
+            display: block;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            color: red;
+            font-weight: bold;
+        }
+        .hint {
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>TOPSIS Analysis</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        
+        <label>Upload CSV File</label>
+        <input type="file" name="file" required>
+        <div class="hint">CSV must have ≥ 3 columns</div>
+
+        <label>Weights (comma separated)</label>
+        <input type="text" name="weights" placeholder="e.g. 1,1,1,2" required>
+
+        <label>Impacts (comma separated)</label>
+        <input type="text" name="impacts" placeholder="e.g. +,+,-,+" required>
+
+        <label>Email ID</label>
+        <input type="email" name="email" placeholder="example@gmail.com" required>
+
+        <button type="submit">Run TOPSIS</button>
+    </form>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+</div>
+<div class="footer-name">
+    — Sanchita Sharma
+</div>
+
+</body>
+</html>
